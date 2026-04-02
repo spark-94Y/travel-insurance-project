@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Policies - Travel Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="icon-wrapper" style="margin-bottom: 10px;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="text-align: left;">
+                    <h1 style="margin-bottom: 5px;">Policy Dashboard</h1>
+                    <p class="subtitle" style="margin-top: 0;">Overview of your coverage</p>
+                </div>
+                <div style="text-align: right; display: flex; align-items: center; gap: 15px;">
+                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                        <span style="font-size: 0.85rem; color: var(--text-light);">Logged in as</span>
+                        <strong style="color: var(--primary-dark);">@{{ session.username }}</strong>
+                    </div>
+                    <a href="/logout" class="link-btn" style="color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 8px 16px; border-radius: 8px; background: rgba(239, 68, 68, 0.05); text-decoration: none;">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div style="background-color: {% if category == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; color: {% if category == 'success' %}#155724{% else %}#721c24{% endif %}; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid {% if category == 'success' %}#c3e6cb{% else %}#f5c6cb{% endif %};">
+                  {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- POLICIES SECTION -->
+        <h2 style="margin-bottom: 15px; color: var(--primary-dark);">My Policies</h2>
+        <div class="glass-card" style="margin-bottom: 40px;">
+            {% if policies %}
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Destination</th>
+                            <th>Dates</th>
+                            <th>Plan & Add-ons</th>
+                            <th>Cost</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in policies %}
+                        <tr>
+                            <td><strong>{{ p.full_name }}</strong><br><small>Age: {{ p.age }}</small></td>
+                            <td>
+                                <span style="margin-right: 5px;">🌍</span>
+                                {{ p.destination }}
+                            </td>
+                            <td><small>{{ p.start_date }}</small><br><span style="color: var(--text-light); margin: 0 5px;">to</span><br><small>{{ p.end_date }}</small></td>
+                            <td>
+                                <span class="badge {% if p.plan == 'Premium' %}premium{% else %}popular{% endif %}" style="margin-bottom: 5px;">
+                                    {{ p.plan }}
+                                </span>
+                                {% if p.addons %}
+                                <div style="font-size: 0.8rem; color: #666; margin-top: 5px;">+ {{ p.addons }}</div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>${{ p.cost }}</strong>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <a href="/update/{{ p.id }}" class="action-btn edit" title="Edit Policy">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </a>
+                                    <button class="action-btn delete" onclick="openDeleteModal('{{ p.id }}')" title="Delete Policy">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                    </button>
+                                    <a href="/file_claim/{{ p.id }}" class="action-btn" style="background: var(--accent-color); width: auto; padding: 0 10px; font-size: 0.8rem;" title="File a Claim">
+                                        File Claim
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                <h3>No Policies Found</h3>
+                <p>Start by submitting a new application.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- CLAIMS SECTION -->
+        <h2 style="margin-bottom: 15px; color: var(--primary-dark);">Claims Status</h2>
+        <div class="glass-card">
+            {% if claims %}
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in claims %}
+                        <tr>
+                            <td>
+                                <strong>{{ c.incident_type }}</strong><br>
+                                <span style="font-size: 0.85rem; color: #666;">{{ c.description }}</span>
+                            </td>
+                            <td><strong>${{ c.claim_amount }}</strong></td>
+                            <td>
+                                {% if c.status == 'Pending' %}
+                                    <span style="background: #fef08a; color: #854d0e; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">Pending Review</span>
+                                {% elif c.status == 'Approved' %}
+                                    <span style="background: #bbf7d0; color: #166534; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">Approved</span>
+                                {% else %}
+                                    <span style="background: #fecaca; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">Rejected</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                <p>No claims have been filed yet.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Delete Modal -->
+        <div id="deleteModal" class="modal">
+            <div class="modal-content glass-card">
+                <h3>Confirm Deletion</h3>
+                <p>To delete this policy, please type <strong>confirm</strong> below:</p>
+                <form id="deleteForm" method="POST" action="">
+                    <input type="text" name="confirmation" id="deleteConfirmation" class="form-control"
+                        placeholder="Type 'confirm'" required autocomplete="off">
+                    <div class="modal-actions">
+                        <button type="button" class="link-btn" onclick="closeDeleteModal()" style="padding: 10px 20px; font-size: 0.9rem;">Cancel</button>
+                        <button type="submit" class="submit-btn delete-confirm-btn" id="deleteBtn" disabled style="margin-top: 0; padding: 10px 20px; font-size: 0.9rem; background: var(--secondary-dark);">Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            function openDeleteModal(id) {
+                const modal = document.getElementById('deleteModal');
+                const form = document.getElementById('deleteForm');
+                form.action = `/delete/${id}`;
+                modal.style.display = 'flex';
+                document.getElementById('deleteConfirmation').value = '';
+                document.getElementById('deleteBtn').disabled = true;
+            }
+
+            function closeDeleteModal() {
+                document.getElementById('deleteModal').style.display = 'none';
+            }
+
+            document.getElementById('deleteConfirmation').addEventListener('input', function (e) {
+                const btn = document.getElementById('deleteBtn');
+                if (e.target.value.toLowerCase() === 'confirm') {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                } else {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                }
+            });
+
+            window.onclick = function (event) {
+                const modal = document.getElementById('deleteModal');
+                if (event.target == modal) {
+                    closeDeleteModal();
+                }
+            }
+        </script>
+
+        <style>
+            .action-btn {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                transition: var(--transition);
+                color: white;
+            }
+            .action-btn.edit { background: var(--primary-light); }
+            .action-btn.delete { background: #ef4444; }
+            .action-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(5px);
+                align-items: center;
+                justify-content: center;
+            }
+            .modal-content {
+                width: 90%;
+                max-width: 400px;
+                animation: modalPop 0.3s ease-out;
+            }
+            @keyframes modalPop {
+                from { transform: scale(0.9); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+            .modal-actions {
+                display: flex;
+                gap: 10px;
+                justify-content: flex-end;
+                margin-top: 20px;
+            }
+        </style>
+
+        <div class="actions-footer" style="margin-top: 30px;">
+            <a href="/" class="link-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5"></path>
+                    <path d="M12 19l-7-7 7-7"></path>
+                </svg>
+                Back to Application
+            </a>
+        </div>
+    </div>
+</body>
+</html>

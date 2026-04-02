@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Policy - Travel Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon-wrapper">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+            </div>
+            <h1>Update Policy</h1>
+            <p class="subtitle">Modify your travel coverage details</p>
+        </div>
+
+        <form action="/update/{{ policy.id }}" method="post" class="glass-card">
+            <div class="form-section">
+                <h2>
+                    <div class="section-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    Personal Information
+                </h2>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="name" class="form-control" placeholder="e.g. John Doe"
+                            value="{{ policy.full_name }}" required>
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="age" name="age" class="form-control" placeholder="e.g. 28" min="1"
+                            max="120" value="{{ policy.age }}" required>
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>
+                    <div class="section-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                    </div>
+                    Trip Details
+                </h2>
+
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="destination" name="destination" class="form-control"
+                            placeholder="e.g. Japan" value="{{ policy.destination }}" required>
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start_date">Start Date</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="start_date" name="start_date" class="form-control"
+                                value="{{ policy.start_date }}" required>
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end_date">End Date</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="end_date" name="end_date" class="form-control"
+                                value="{{ policy.end_date }}" required>
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>
+                    <div class="section-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    Select Plan
+                </h2>
+
+                <div class="plan-selector">
+                    <label class="plan-option">
+                        <input type="radio" name="plan" value="Basic" {% if policy.plan=='Basic' %}checked{% endif %}>
+                        <div class="plan-card-inner">
+                            <div class="plan-header">
+                                <div>
+                                    <h3>Basic</h3>
+                                    <div class="price-tag">$30<span
+                                            style="font-size: 0.8rem; font-weight: 400;">/mo</span></div>
+                                </div>
+                                <div class="badge popular">Popular</div>
+                            </div>
+                            <ul class="features-list">
+                                <li><span class="check-icon">✓</span> Medical up to $50k</li>
+                                <li><span class="check-icon">✓</span> Trip Cancellation</li>
+                                <li><span class="check-icon">✓</span> Baggage Protection</li>
+                                <li><span class="check-icon">✓</span> 24/7 Support</li>
+                            </ul>
+                        </div>
+                    </label>
+
+                    <label class="plan-option">
+                        <input type="radio" name="plan" value="Premium" {% if policy.plan=='Premium' %}checked{% endif
+                            %}>
+                        <div class="plan-card-inner">
+                            <div class="plan-header">
+                                <div>
+                                    <h3>Premium</h3>
+                                    <div class="price-tag">$60<span
+                                            style="font-size: 0.8rem; font-weight: 400;">/mo</span></div>
+                                </div>
+                                <div class="badge premium">Recommended</div>
+                            </div>
+                            <ul class="features-list">
+                                <li><span class="check-icon">✓</span> Medical up to $150k</li>
+                                <li><span class="check-icon">✓</span> All Basic Features</li>
+                                <li><span class="check-icon">✓</span> Adventure Sports</li>
+                                <li><span class="check-icon">✓</span> Rental Car Cover</li>
+                            </ul>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>Update Policy</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <div class="actions-footer">
+            <a href="/policies" class="link-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5"></path>
+                    <path d="M12 19l-7-7 7-7"></path>
+                </svg>
+                Cancel Update
+            </a>
+        </div>
+    </div>
+    <script src="/static/interactions.js"></script>
+</body>
+
+</html>
